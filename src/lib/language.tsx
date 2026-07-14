@@ -75,6 +75,43 @@ const copy = {
       links: "Links",
       resume: "Download Resume",
       skills: "Skills",
+      skillGroups: [
+        {
+          label: "Languages",
+          items: ["JavaScript", "TypeScript", "C++", "SQL", "HTML", "CSS"],
+        },
+        {
+          label: "Frontend",
+          items: ["React", "Next.js", "Tailwind CSS", "shadcn/ui"],
+        },
+        {
+          label: "Backend",
+          items: ["Node.js", "Express", "REST APIs"],
+        },
+        {
+          label: "Tools & Tech",
+          items: [
+            "Git",
+            "GitHub",
+            "GitLab",
+            "Axios",
+            "JWT Auth",
+            "Zustand",
+            "Zod",
+            "Prisma ORM",
+            "PostgreSQL",
+          ],
+        },
+        {
+          label: "Other",
+          items: [
+            "Responsive Design",
+            "API Integration",
+            "Debugging",
+            "Agile Collaboration",
+          ],
+        },
+      ],
     },
     projects: {
       eyebrow: "04 / Selected Work",
@@ -186,6 +223,7 @@ const copy = {
         "Scrolling through resumes gets repetitive. Take a minute and try the daily Wordle.",
       note:
         "The guess check runs through a server route, and the answer is only revealed after the last attempt.",
+      disclaimer: "Wordle uses English-only words.",
       wordle: {
         initial: "Guess today's five-letter word in six tries.",
         checking: "Checking...",
@@ -194,6 +232,7 @@ const copy = {
         attempts: "attempts",
         next: "Next word",
         input: "Five-letter guess",
+        placeholder: "WORD",
         guess: "Guess",
         keyboard: "Guessed letters keyboard",
         notEnough: "Not enough letters",
@@ -274,6 +313,43 @@ const copy = {
       links: "Enlaces",
       resume: "Descargar Resume",
       skills: "Skills",
+      skillGroups: [
+        {
+          label: "Lenguajes",
+          items: ["JavaScript", "TypeScript", "C++", "SQL", "HTML", "CSS"],
+        },
+        {
+          label: "Frontend",
+          items: ["React", "Next.js", "Tailwind CSS", "shadcn/ui"],
+        },
+        {
+          label: "Backend",
+          items: ["Node.js", "Express", "APIs REST"],
+        },
+        {
+          label: "Herramientas y Tech",
+          items: [
+            "Git",
+            "GitHub",
+            "GitLab",
+            "Axios",
+            "Auth JWT",
+            "Zustand",
+            "Zod",
+            "Prisma ORM",
+            "PostgreSQL",
+          ],
+        },
+        {
+          label: "Otros",
+          items: [
+            "Diseno responsive",
+            "Integracion de APIs",
+            "Debugging",
+            "Colaboracion Agile",
+          ],
+        },
+      ],
     },
     projects: {
       eyebrow: "04 / Trabajo Seleccionado",
@@ -385,6 +461,7 @@ const copy = {
         "Revisar resumes se vuelve repetitivo. Toma un minuto y prueba el Wordle diario.",
       note:
         "La validacion del intento corre por una ruta del servidor, y la respuesta solo se revela despues del ultimo intento.",
+      disclaimer: "El Wordle usa palabras solo en ingles.",
       wordle: {
         initial: "Adivina la palabra de cinco letras de hoy en seis intentos.",
         checking: "Revisando...",
@@ -393,6 +470,7 @@ const copy = {
         attempts: "intentos",
         next: "Siguiente palabra",
         input: "Intento de cinco letras",
+        placeholder: "WORD",
         guess: "Intentar",
         keyboard: "Teclado de letras intentadas",
         notEnough: "Faltan letras",

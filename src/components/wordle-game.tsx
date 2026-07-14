@@ -193,7 +193,7 @@ function WordleHeader({
 export function WordleGame() {
   const toasterRef = useRef<ToasterRef>(null);
   const [state, dispatch] = useReducer(wordleReducer, initialWordleState);
-  const { language, t } = useLanguage();
+  const { t } = useLanguage();
   const wordle = t.fun.wordle;
   const { guess, rows, message, isSubmitting, nextWordCountdown } = state;
   const hasWon = rows.some((row) =>
@@ -442,7 +442,7 @@ export function WordleGame() {
           aria-label={wordle.input}
           className="h-11 min-w-0 flex-1 border border-secondary/25 bg-background px-3 font-display text-lg uppercase tracking-[0.18em] text-foreground outline-none focus:border-accent disabled:opacity-50"
           maxLength={wordLength}
-          placeholder={language === "es" ? "PALAB" : "WORDS"}
+          placeholder={wordle.placeholder}
         />
         <button
           type="submit"
@@ -490,6 +490,9 @@ export function WordleGame() {
 
       <p className="mt-3 min-h-6 text-sm text-secondary" role="status">
         {message}
+      </p>
+      <p className="mt-2 font-display text-[10px] uppercase tracking-[0.14em] text-secondary/75">
+        {t.fun.disclaimer}
       </p>
     </div>
   );

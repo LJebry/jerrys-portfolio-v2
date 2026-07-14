@@ -5,44 +5,6 @@ import Link from "next/link";
 import { GraduationCountdown } from "@/components/graduation-countdown";
 import { useLanguage } from "@/lib/language";
 
-const skillGroups = [
-  {
-    label: "Languages",
-    items: ["JavaScript", "TypeScript", "C++", "SQL", "HTML", "CSS"],
-  },
-  {
-    label: "Frontend",
-    items: ["React", "Next.js", "Tailwind CSS", "shadcn/ui"],
-  },
-  {
-    label: "Backend",
-    items: ["Node.js", "Express", "REST APIs"],
-  },
-  {
-    label: "Tools & Tech",
-    items: [
-      "Git",
-      "GitHub",
-      "GitLab",
-      "Axios",
-      "JWT Auth",
-      "Zustand",
-      "Zod",
-      "Prisma ORM",
-      "PostgreSQL",
-    ],
-  },
-  {
-    label: "Other",
-    items: [
-      "Responsive Design",
-      "API Integration",
-      "Debugging",
-      "Agile Collaboration",
-    ],
-  },
-];
-
 export function AboutSection() {
   const { t } = useLanguage();
 
@@ -158,7 +120,7 @@ export function AboutSection() {
               {t.about.skills}
             </p>
             <div className="mt-4 grid gap-4">
-              {skillGroups.map((group) => (
+              {t.about.skillGroups.map((group) => (
                 <div
                   key={group.label}
                   className="border border-secondary/25 bg-background p-4"

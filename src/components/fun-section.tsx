@@ -27,6 +27,9 @@ export function FunSection() {
           <p className="mt-6 max-w-lg text-sm leading-7 text-secondary">
             {t.fun.note}
           </p>
+          <p className="mt-3 max-w-lg font-display text-xs uppercase tracking-[0.16em] text-accent">
+            {t.fun.disclaimer}
+          </p>
         </div>
 
         <WordleGame />
