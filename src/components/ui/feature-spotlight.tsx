@@ -4,9 +4,11 @@ import Image from "next/image";
 import Link from "next/link";
 import { useState } from "react";
 import { ArrowUpRight } from "lucide-react";
+import { useLanguage } from "@/lib/language";
 
 export function FeaturedSpotlight() {
   const [isHovered, setIsHovered] = useState(false);
+  const { t } = useLanguage();
 
   return (
     <div
@@ -30,7 +32,7 @@ export function FeaturedSpotlight() {
               transitionTimingFunction: "cubic-bezier(0.16, 1, 0.3, 1)",
             }}
           >
-            01 / Portfolio
+            {t.hero.eyebrow}
           </span>
         </div>
 
@@ -64,16 +66,15 @@ export function FeaturedSpotlight() {
           }}
         >
           <p>
-            I&apos;m a{" "}
+            {t.hero.prefix}{" "}
             <span className="group/marker relative inline-block font-semibold text-foreground">
               <span
                 aria-hidden
                 className="absolute inset-x-[-0.1em] inset-y-[0.08em] origin-left scale-x-0 bg-accent transition-transform duration-500 ease-out group-hover/marker:scale-x-100"
               />
-              <span className="relative z-10">Full stack developer</span>
+              <span className="relative z-10">{t.hero.role}</span>
             </span>{" "}
-            focused on polished interfaces, solid APIs, and product-ready web
-            apps.
+            {t.hero.description}
           </p>
         </div>
 
@@ -111,7 +112,7 @@ export function FeaturedSpotlight() {
               transitionDelay: isHovered ? "100ms" : "0ms",
             }}
           >
-            Get in touch
+            {t.hero.cta}
           </span>
         </Link>
       </div>
@@ -146,7 +147,7 @@ export function FeaturedSpotlight() {
           />
           <Image
             src="/jerry-robayo-portrait-1821.jpeg"
-            alt="Portrait of Jerry Robayo"
+            alt={t.hero.imageAlt}
             fill
             priority
             sizes="(min-width: 1024px) 380px, (min-width: 768px) 320px, 260px"

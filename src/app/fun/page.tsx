@@ -1,4 +1,5 @@
 import { FunSection } from "@/components/fun-section";
+import { LocalizedFooter } from "@/components/localized-footer";
 import { SiteHeader } from "@/components/site-header";
 import type { Metadata } from "next";
 
@@ -16,10 +17,7 @@ export default function FunPage() {
 
         <FunSection />
 
-        <footer className="flex flex-col gap-3 border-t border-secondary/35 pt-5 text-sm text-secondary sm:flex-row sm:items-center sm:justify-between">
-          <p>Daily break by Jerry Robayo</p>
-          <p>Powered by Wordle API</p>
-        </footer>
+        <LocalizedFooter variant="fun" />
       </section>
     </main>
   );

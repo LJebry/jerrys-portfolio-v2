@@ -1,4 +1,7 @@
+"use client";
+
 import { StoryViewer, type Story } from "@/components/ui/story-viewer";
+import { useLanguage } from "@/lib/language";
 
 const storyTimestamp = "2026-04-29T20:30:00-04:00";
 
@@ -109,11 +112,18 @@ const storyUsers: Array<{
 ];
 
 export function GallerySection() {
+  const { t } = useLanguage();
+  const localizedStoryUsers = storyUsers.map((user) => {
+    if (user.username === "Portraits") return { ...user, username: t.gallery.portraits };
+    if (user.username === "My Cats") return { ...user, username: t.gallery.cats };
+    return user;
+  });
+
   return (
     <section id="gallery" className="py-14 sm:py-16 lg:py-20">
       <div className="mb-10 flex items-center gap-4">
         <p className="font-display text-sm uppercase tracking-[0.28em] text-accent">
-          05 / Visual Log
+          {t.gallery.eyebrow}
         </p>
         <div className="h-px w-24 bg-secondary/25" />
       </div>
@@ -121,21 +131,21 @@ export function GallerySection() {
       <div className="grid gap-10 lg:grid-cols-[minmax(0,0.65fr)_minmax(0,1.35fr)] lg:gap-14">
         <div>
           <h1 className="font-display text-6xl font-semibold uppercase leading-none text-foreground sm:text-7xl lg:text-8xl">
-            Gallery
-            <span className="block text-accent">Shots.</span>
+            {t.gallery.title[0]}
+            <span className="block text-accent">{t.gallery.title[1]}</span>
           </h1>
           <p className="mt-8 max-w-xl text-xl leading-9 text-secondary sm:text-2xl sm:leading-10">
-            A visual shelf for portraits, my wife, New York, my cats, and more!.
+            {t.gallery.intro}
           </p>
         </div>
 
         <div className="min-w-0">
           <div className="border border-secondary/25 bg-surface/55 p-5">
             <h2 className="font-display text-sm uppercase tracking-[0.24em] text-foreground">
-              Recent Stories
+              {t.gallery.recent}
             </h2>
             <div className="mt-5 flex gap-5 overflow-x-auto pb-2 [&::-webkit-scrollbar]:h-1.5 [&::-webkit-scrollbar-thumb]:rounded-full [&::-webkit-scrollbar-thumb]:bg-secondary/30 [&::-webkit-scrollbar-track]:bg-transparent">
-              {storyUsers.map((user) => (
+              {localizedStoryUsers.map((user) => (
                 <StoryViewer
                   key={user.username}
                   stories={user.stories}

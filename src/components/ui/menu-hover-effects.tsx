@@ -4,20 +4,21 @@ import { Menu, X } from "lucide-react";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { useState } from "react";
-
-const menuItems = [
-  { label: "JR", href: "/" },
-  { label: "About Me", href: "/about-me" },
-  { label: "Experience", href: "/experience" },
-  { label: "Projects", href: "/projects" },
-  { label: "Gallery", href: "/gallery" },
-  { label: "Contact", href: "/contact" },
-  { label: "Fun", href: "/fun" },
-];
+import { useLanguage } from "@/lib/language";
 
 export default function NavMenu() {
   const pathname = usePathname();
   const [isOpen, setIsOpen] = useState(false);
+  const { t } = useLanguage();
+  const menuItems = [
+    { label: t.nav.home, href: "/" },
+    { label: t.nav.about, href: "/about-me" },
+    { label: t.nav.experience, href: "/experience" },
+    { label: t.nav.projects, href: "/projects" },
+    { label: t.nav.gallery, href: "/gallery" },
+    { label: t.nav.contact, href: "/contact" },
+    { label: t.nav.fun, href: "/fun" },
+  ];
 
   return (
     <nav className="min-w-0" aria-label="Primary navigation">
@@ -36,7 +37,7 @@ export default function NavMenu() {
           className="inline-flex size-11 items-center justify-center border border-secondary/35 text-foreground transition-colors hover:border-accent hover:text-accent focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent"
           aria-controls="mobile-navigation"
           aria-expanded={isOpen}
-          aria-label={isOpen ? "Close navigation menu" : "Open navigation menu"}
+          aria-label={isOpen ? t.nav.close : t.nav.open}
         >
           {isOpen ? <X className="size-5" /> : <Menu className="size-5" />}
         </button>
@@ -92,7 +93,7 @@ export default function NavMenu() {
                       : "text-foreground group-hover:text-background",
                   ].join(" ")}
                 >
-                  {item.label === "JR" ? (
+                  {item.href === "/" ? (
                     <>
                       J
                       <span

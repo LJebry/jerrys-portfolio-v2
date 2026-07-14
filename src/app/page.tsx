@@ -1,5 +1,6 @@
 import { FeaturedSpotlight } from "@/components/ui/feature-spotlight";
 import { SiteHeader } from "@/components/site-header";
+import { HomeFooter } from "@/components/home-footer";
 import type { Metadata } from "next";
 
 export const metadata: Metadata = {
@@ -18,17 +19,7 @@ export default function Home() {
           <FeaturedSpotlight />
         </div>
 
-        <footer className="flex flex-col gap-3 border-t border-secondary/35 pt-5 text-sm text-secondary sm:flex-row sm:items-center sm:justify-between">
-          <p>Based in the United States</p>
-          <a
-            href="https://www.buymeacoffee.com/jerry.robayo"
-            target="_blank"
-            rel="noreferrer"
-            className="transition-colors hover:text-accent"
-          >
-            You can support my work by buying me a coffee :)
-          </a>
-        </footer>
+        <HomeFooter />
       </section>
     </main>
   );

@@ -1,4 +1,7 @@
+"use client";
+
 import { ExternalLink } from "lucide-react";
+import { useLanguage } from "@/lib/language";
 
 function GitHubMark({ className }: { className?: string }) {
   return (
@@ -17,9 +20,6 @@ const projects = [
   {
     index: "01",
     title: "Jerry's Portfolio V2",
-    status: "Live build",
-    description:
-      "This portfolio site, built with Next.js App Router, TypeScript, and Tailwind CSS. It uses a cafe-racer visual system, focused project pages, a gallery, a contact page, and a small daily Wordle break game.",
     stack: ["Next.js", "React", "TypeScript", "Tailwind CSS", "Framer Motion"],
     links: [
       {
@@ -37,9 +37,6 @@ const projects = [
   {
     index: "02",
     title: "EchoLingo",
-    status: "Hackathon build",
-    description:
-      "A mobile-first speech-to-speech translation app built in a 48-hour hackathon, enabling real-time cross-lingual communication with sub-2s latency. The app combines a full-stack translation pipeline using OpenAI Whisper/GPT-4o, ElevenLabs voice synthesis, Prisma, PostgreSQL, and fluid Framer Motion interactions.",
     stack: ["OpenAI", "ElevenLabs", "Prisma", "PostgreSQL", "Framer Motion"],
     links: [
       {
@@ -57,9 +54,6 @@ const projects = [
   {
     index: "03",
     title: "VETPET",
-    status: "Client frontend",
-    description:
-      "A sleek, high-performance veterinary SPA built for my dad's veterinary business. The project focuses on a polished frontend experience with React 19, TypeScript, Tailwind CSS, GSAP, a custom Bento gallery, Framer Motion animations, lazy-loaded media, and intersection observers for smooth performance across devices.",
     stack: ["React 19", "TypeScript", "Tailwind CSS", "GSAP", "Netlify"],
     links: [
       {
@@ -77,11 +71,13 @@ const projects = [
 ];
 
 export function ProjectsSection() {
+  const { t } = useLanguage();
+
   return (
     <section id="projects" className="py-14 sm:py-16 lg:py-20">
       <div className="mb-10 flex items-center gap-4">
         <p className="font-display text-sm uppercase tracking-[0.28em] text-accent">
-          04 / Selected Work
+          {t.projects.eyebrow}
         </p>
         <div className="h-px w-24 bg-secondary/25" />
       </div>
@@ -89,18 +85,16 @@ export function ProjectsSection() {
       <div className="grid gap-10 lg:grid-cols-[minmax(0,0.8fr)_minmax(0,1.2fr)] lg:gap-14">
         <div>
           <h1 className="font-display text-6xl font-semibold uppercase leading-none text-foreground sm:text-7xl lg:text-8xl">
-            Projects
-            <span className="block text-accent">Built.</span>
+            {t.projects.title[0]}
+            <span className="block text-accent">{t.projects.title[1]}</span>
           </h1>
           <p className="mt-8 max-w-xl text-xl leading-9 text-secondary sm:text-2xl sm:leading-10">
-            A working archive of some of my projects.
-            I&apos;ll keep replacing these with deeper project pages as the
-            portfolio fills out.
+            {t.projects.intro}
           </p>
         </div>
 
         <div className="grid gap-5">
-          {projects.map((project) => (
+          {projects.map((project, index) => (
             <article
               key={project.title}
               className="group border border-secondary/25 bg-surface/55 p-5 transition-colors hover:border-accent/70"
@@ -112,7 +106,7 @@ export function ProjectsSection() {
                       {project.index}
                     </span>
                     <span className="font-display text-xs uppercase tracking-[0.22em] text-secondary">
-                      {project.status}
+                      {t.projects.items[index].status}
                     </span>
                   </div>
                   <h2 className="font-display text-3xl font-semibold uppercase text-foreground sm:text-4xl">
@@ -133,7 +127,11 @@ export function ProjectsSection() {
                         target={isInternal ? undefined : "_blank"}
                         rel={isInternal ? undefined : "noreferrer"}
                         aria-label={`${project.title} ${link.label}`}
-                        title={link.label}
+                        title={
+                          link.type === "github"
+                            ? t.projects.github
+                            : t.projects.demo
+                        }
                         className="inline-flex size-11 items-center justify-center border border-secondary/35 text-foreground transition-colors hover:border-accent hover:bg-accent"
                       >
                         <Icon className="size-5" />
@@ -144,7 +142,7 @@ export function ProjectsSection() {
               </div>
 
               <p className="mt-5 max-w-2xl text-base leading-8 text-secondary">
-                {project.description}
+                {t.projects.items[index].description}
               </p>
 
               <div className="mt-6 flex flex-wrap gap-2">

@@ -1,4 +1,5 @@
 import { AboutSection } from "@/components/about-section";
+import { LocalizedFooter } from "@/components/localized-footer";
 import { SiteHeader } from "@/components/site-header";
 import type { Metadata } from "next";
 
@@ -16,10 +17,7 @@ export default function AboutMePage() {
 
         <AboutSection />
 
-        <footer className="flex flex-col gap-3 border-t border-secondary/35 pt-5 text-sm text-secondary sm:flex-row sm:items-center sm:justify-between">
-          <p>Based in New York, NY</p>
-          <p>Brooklyn College CS Senior</p>
-        </footer>
+        <LocalizedFooter variant="about" />
       </section>
     </main>
   );

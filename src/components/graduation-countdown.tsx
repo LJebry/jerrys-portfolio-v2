@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, useState } from "react";
+import { useLanguage } from "@/lib/language";
 
 const graduationTime = new Date("2026-05-28T09:00:00-04:00").getTime();
 
@@ -27,6 +28,7 @@ function getTimeLeft() {
 }
 
 export function GraduationCountdown() {
+  const { t } = useLanguage();
   const [timeLeft, setTimeLeft] = useState<ReturnType<
     typeof getTimeLeft
   > | null>(null);
@@ -58,15 +60,19 @@ export function GraduationCountdown() {
         ["Min", "--"],
         ["Sec", "--"],
       ];
+  const localizedValues = values.map(([, value], index) => [
+    t.about.countdown[index],
+    value,
+  ]);
 
   if (timeLeft?.isComplete) {
-    return <span className="text-accent">Graduated</span>;
+    return <span className="text-accent">{t.about.graduated}</span>;
   }
 
   return (
     <span className="mx-auto block max-w-70">
       <span className="grid grid-cols-4 gap-2">
-      {values.map(([label, value]) => (
+      {localizedValues.map(([label, value]) => (
         <span
           key={label}
           className="flex h-16 min-w-0 flex-col items-center justify-center border border-secondary/25 p-2 text-center"

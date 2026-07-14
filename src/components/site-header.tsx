@@ -1,3 +1,5 @@
+"use client";
+
 import NavMenu from "@/components/ui/menu-hover-effects";
 
 export function SiteHeader() {

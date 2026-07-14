@@ -6,10 +6,12 @@ import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
 import { Textarea } from "@/components/ui/textarea";
+import { useLanguage } from "@/lib/language";
 
 export function ContactForm() {
   const [status, setStatus] = useState("");
   const [isSubmitting, setIsSubmitting] = useState(false);
+  const { t } = useLanguage();
 
   async function handleSubmit(event: FormEvent<HTMLFormElement>) {
     event.preventDefault();
@@ -21,12 +23,12 @@ export function ContactForm() {
     const message = String(formData.get("message") || "").trim();
 
     if (!name || !email || !message) {
-      setStatus("Please fill out your name, email, and message.");
+      setStatus(t.contact.form.required);
       return;
     }
 
     setIsSubmitting(true);
-    setStatus("Sending...");
+    setStatus(t.contact.form.loading);
 
     try {
       const response = await fetch("/api/contact", {
@@ -39,14 +41,14 @@ export function ContactForm() {
       const result = (await response.json()) as { error?: string };
 
       if (!response.ok) {
-        setStatus(result.error || "Could not send your message.");
+        setStatus(result.error || t.contact.form.failed);
         return;
       }
 
       form.reset();
-      setStatus("Message sent. I will get back to you soon.");
+      setStatus(t.contact.form.sent);
     } catch {
-      setStatus("Network error. Please try again.");
+      setStatus(t.contact.form.network);
     } finally {
       setIsSubmitting(false);
     }
@@ -55,7 +57,7 @@ export function ContactForm() {
   return (
     <form onSubmit={handleSubmit} className="w-full space-y-4">
       <div className="flex flex-col gap-2">
-        <Label htmlFor="name">Name</Label>
+        <Label htmlFor="name">{t.contact.form.name}</Label>
         <Input
           id="name"
           name="name"
@@ -65,7 +67,7 @@ export function ContactForm() {
         />
       </div>
       <div className="flex flex-col gap-2">
-        <Label htmlFor="email">Email</Label>
+        <Label htmlFor="email">{t.contact.form.email}</Label>
         <Input
           id="email"
           name="email"
@@ -75,11 +77,11 @@ export function ContactForm() {
         />
       </div>
       <div className="flex flex-col gap-2">
-        <Label htmlFor="message">Message</Label>
+        <Label htmlFor="message">{t.contact.form.message}</Label>
         <Textarea id="message" name="message" disabled={isSubmitting} />
       </div>
       <Button className="w-full gap-3" type="submit" disabled={isSubmitting}>
-        {isSubmitting ? "Sending" : "Send Message"}
+        {isSubmitting ? t.contact.form.sending : t.contact.form.send}
         <SendIcon className="size-4" />
       </Button>
       {status ? <p className="text-sm text-secondary">{status}</p> : null}
