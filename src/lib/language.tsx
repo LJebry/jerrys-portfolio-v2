@@ -46,7 +46,10 @@ const copy = {
     footers: {
       about: ["Based in New York, NY", "Brooklyn College CS Senior"],
       contact: ["Contact Jerry Robayo", "Open to 2026 new-grad roles"],
-      experience: ["Experience by Jerry Robayo", "Software engineer, CS student"],
+      experience: [
+        "Experience by Jerry Robayo",
+        "Software engineer, Computer Science new grad",
+      ],
       fun: ["Daily break by Jerry Robayo", "Powered by Wordle API"],
       gallery: ["Visual notes by Jerry Robayo", "Stories + rotating gallery"],
       projects: ["Selected work by Jerry Robayo", "Full-stack web projects"],
@@ -284,7 +287,10 @@ const copy = {
     footers: {
       about: ["Ecuatoriano en New York, NY", "Senior de CS en Brooklyn College"],
       contact: ["Contacta a Jerry Robayo", "Abierto a roles new-grad 2026"],
-      experience: ["Experiencia de Jerry Robayo", "Ingeniero de software, estudiante CS"],
+      experience: [
+        "Experiencia de Jerry Robayo",
+        "Ingeniero de software, new grad en Ciencias de la Computacion",
+      ],
       fun: ["Break diario de Jerry Robayo", "Impulsado por Wordle API"],
       gallery: ["Notas visuales de Jerry Robayo", "Historias + galeria rotativa"],
       projects: ["Trabajo seleccionado de Jerry Robayo", "Proyectos web full-stack"],
