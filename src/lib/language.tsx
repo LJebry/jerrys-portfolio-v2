@@ -58,13 +58,13 @@ const copy = {
         "I am a senior Computer Science student at Brooklyn College focused on building full stack web applications that are clean, reliable, and ready for real users.",
       now: "Now",
       nowText:
-        "I’m currently finishing my final semester and looking for a 2026 new grad software engineering role where I can continue building and learning on a team that ships real products.",
+        "I’m looking for a job in software engineering or full stack development where I can build reliable products, contribute across the stack, and keep growing with a strong engineering team.",
       bodyOne:
         "I’ve worked across the stack in both internship and production environments. At Sports Excitement, I built frontend features with Next.js and Tailwind while also handling API integration, authentication flows, and state management using tools like Axios, Zustand, and Zod. I’ve also spent time maintaining and improving existing systems by debugging issues, adding features, and making sure things work as expected in real environments. What I enjoy most is working at the point where frontend and backend meet, where UI decisions directly affect data flow, performance, and user experience. That is where the real engineering tradeoffs happen.",
       bodyTwo:
         "Outside of work, I like building projects that push me technically. Recently, I built a real time translation app that combines speech to text, language models, and voice synthesis into a single pipeline.",
       profile: [
-        ["Role", "CS student"],
+        ["Role", "Computer Science new grad"],
         ["Based", "New York, NY"],
         ["Seeking", "2026 new-grad software role"],
       ],
@@ -257,13 +257,13 @@ const copy = {
         "Soy estudiante senior de Ciencias de la Computacion en Brooklyn College, enfocado en crear aplicaciones web full stack limpias, confiables y listas para usuarios reales.",
       now: "Ahora",
       nowText:
-        "Actualmente estoy terminando mi ultimo semestre y buscando un rol new grad de ingenieria de software para 2026, donde pueda seguir construyendo y aprendiendo en un equipo que lanza productos reales.",
+        "Estoy buscando trabajo en ingenieria de software o desarrollo full stack, donde pueda construir productos confiables, contribuir en frontend y backend, y seguir creciendo con un equipo de ingenieria solido.",
       bodyOne:
         "He trabajado en frontend y backend en entornos de pasantia y produccion. En Sports Excitement, cree funcionalidades frontend con Next.js y Tailwind, y tambien trabaje con integracion de APIs, flujos de autenticacion y manejo de estado usando herramientas como Axios, Zustand y Zod. Tambien he mantenido y mejorado sistemas existentes depurando problemas, agregando funcionalidades y asegurando que todo funcione correctamente en entornos reales. Lo que mas disfruto es trabajar donde se encuentran frontend y backend, donde las decisiones de UI afectan directamente el flujo de datos, el rendimiento y la experiencia del usuario. Ahi aparecen los verdaderos tradeoffs de ingenieria.",
       bodyTwo:
         "Fuera del trabajo, me gusta crear proyectos que me empujen tecnicamente. Recientemente cree una app de traduccion en tiempo real que combina speech to text, modelos de lenguaje y sintesis de voz en una sola pipeline.",
       profile: [
-        ["Rol", "Estudiante CS"],
+        ["Rol", "New grad en Ciencias de la Computacion"],
         ["Base", "New York, NY"],
         ["Buscando", "Rol new-grad de software 2026"],
       ],

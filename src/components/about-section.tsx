@@ -105,11 +105,13 @@ export function AboutSection() {
                 <dt className="font-display text-xs uppercase tracking-[0.22em] text-secondary/70">
                   {t.about.graduation}
                 </dt>
-                <dd>
-                  <GraduationCountdown />
-                  <p className="mx-auto mt-2 max-w-[280px] text-center text-xs text-secondary">
+                <dd className="space-y-1.5">
+                  <div className="text-base font-medium text-foreground">
+                    <GraduationCountdown />
+                  </div>
+                  <span className="block text-sm leading-6 text-secondary">
                     {t.about.graduationDate}
-                  </p>
+                  </span>
                 </dd>
               </div>
             </dl>
