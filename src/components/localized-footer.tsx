@@ -1,5 +1,6 @@
 "use client";
 
+import { LanguageToggle } from "@/components/language-toggle";
 import { useLanguage } from "@/lib/language";
 
 type FooterVariant =
@@ -19,9 +20,10 @@ export function LocalizedFooter({ variant }: LocalizedFooterProps) {
   const [left, right] = t.footers[variant];
 
   return (
-    <footer className="flex flex-col gap-3 border-t border-secondary/35 pt-5 text-sm text-secondary sm:flex-row sm:items-center sm:justify-between">
-      <p>{left}</p>
-      <p>{right}</p>
+    <footer className="grid gap-4 border-t border-secondary/35 pt-5 text-sm text-secondary sm:grid-cols-[1fr_auto_1fr] sm:items-center">
+      <p className="text-center sm:text-left">{left}</p>
+      <LanguageToggle />
+      <p className="text-center sm:text-right">{right}</p>
     </footer>
   );
 }
