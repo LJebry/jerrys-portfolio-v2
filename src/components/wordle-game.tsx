@@ -2,6 +2,7 @@
 
 import { FormEvent, useEffect, useMemo, useReducer, useRef } from "react";
 import Toaster, { type ToasterRef } from "@/components/ui/toast";
+import { useLanguage } from "@/lib/language";
 
 type LetterStatus = "empty" | "absent" | "present" | "correct";
 
@@ -45,7 +46,7 @@ type WordleAction =
       type: "notify";
       message: string;
     }
-  | { type: "submit-start" }
+  | { type: "submit-start"; message: string }
   | { type: "submit-finish" }
   | { type: "commit-guess"; row: GuessRow };
 
@@ -81,7 +82,7 @@ function wordleReducer(
     case "notify":
       return { ...state, message: action.message };
     case "submit-start":
-      return { ...state, isSubmitting: true, message: "Checking..." };
+      return { ...state, isSubmitting: true, message: action.message };
     case "submit-finish":
       return { ...state, isSubmitting: false };
     case "commit-guess":
@@ -153,26 +154,33 @@ function getKeyClass(status: LetterStatus) {
 function WordleHeader({
   attempts,
   nextWordCountdown,
+  labels,
 }: {
   attempts: number;
   nextWordCountdown: string;
+  labels: {
+    daily: string;
+    play: string;
+    attempts: string;
+    next: string;
+  };
 }) {
   return (
     <div className="mb-4 flex flex-col gap-2 border-b border-secondary/25 pb-4 sm:flex-row sm:items-end sm:justify-between">
       <div>
         <p className="font-display text-xs uppercase tracking-[0.24em] text-accent">
-          Daily Wordle
+          {labels.daily}
         </p>
         <h2 className="mt-2 font-display text-4xl font-semibold uppercase text-foreground">
-          Play Break
+          {labels.play}
         </h2>
       </div>
       <div className="text-left text-sm text-secondary sm:text-right">
         <p>
-          {attempts}/{maxAttempts} attempts
+          {attempts}/{maxAttempts} {labels.attempts}
         </p>
         <p className="mt-1 font-display text-xs uppercase tracking-[0.16em] text-secondary/75">
-          Next word{" "}
+          {labels.next}{" "}
           <span className="text-foreground">
             {nextWordCountdown || "--:--:--"}
           </span>
@@ -185,6 +193,8 @@ function WordleHeader({
 export function WordleGame() {
   const toasterRef = useRef<ToasterRef>(null);
   const [state, dispatch] = useReducer(wordleReducer, initialWordleState);
+  const { language, t } = useLanguage();
+  const wordle = t.fun.wordle;
   const { guess, rows, message, isSubmitting, nextWordCountdown } = state;
   const hasWon = rows.some((row) =>
     row.statuses.every((status) => status === "correct"),
@@ -203,6 +213,12 @@ export function WordleGame() {
 
     return () => window.clearInterval(intervalId);
   }, []);
+
+  useEffect(() => {
+    if (rows.length === 0 && !guess) {
+      dispatch({ type: "notify", message: wordle.initial });
+    }
+  }, [guess, rows.length, wordle.initial]);
 
   function notify({
     title,
@@ -287,12 +303,12 @@ export function WordleGame() {
       const result = (await response.json()) as AnswerResponse;
 
       if (!response.ok || !result.answer) {
-        return "Out of guesses. Could not reveal today's word right now.";
+        return wordle.revealFailed;
       }
 
-      return `Out of guesses. Today's word was ${result.answer.toUpperCase()}.`;
+      return `${wordle.outOfGuesses} ${result.answer.toUpperCase()}.`;
     } catch {
-      return "Out of guesses. Could not reveal today's word right now.";
+      return wordle.revealFailed;
     }
   }
 
@@ -304,14 +320,14 @@ export function WordleGame() {
     const normalizedGuess = guess.trim().toLowerCase();
     if (!/^[a-z]{5}$/.test(normalizedGuess)) {
       notify({
-        title: "Not enough letters",
-        nextMessage: "Enter exactly five letters.",
+        title: wordle.notEnough,
+        nextMessage: wordle.fiveLetters,
         variant: "warning",
       });
       return;
     }
 
-    dispatch({ type: "submit-start" });
+    dispatch({ type: "submit-start", message: wordle.checking });
 
     try {
       const response = await fetch("/api/wordle", {
@@ -325,8 +341,8 @@ export function WordleGame() {
 
       if (!response.ok || result.error) {
         notify({
-          title: response.status === 400 ? "Invalid guess" : "Wordle error",
-          nextMessage: result.error || "Could not check that guess.",
+          title: response.status === 400 ? wordle.invalid : wordle.error,
+          nextMessage: result.error || wordle.couldNotCheck,
           variant: response.status === 400 ? "warning" : "error",
         });
         return;
@@ -349,27 +365,27 @@ export function WordleGame() {
 
       if (result.was_correct) {
         notify({
-          title: "Solved",
-          nextMessage: "Nice. You solved today's word.",
+          title: wordle.solved,
+          nextMessage: wordle.solvedMessage,
           variant: "success",
         });
       } else if (nextRows.length >= maxAttempts) {
         const answerMessage = await revealAnswer();
         notify({
-          title: "Game over",
+          title: wordle.gameOver,
           nextMessage: answerMessage,
           variant: "warning",
         });
       } else {
         notify({
-          title: "Guess checked",
-          nextMessage: `${maxAttempts - nextRows.length} guesses left.`,
+          title: wordle.checked,
+          nextMessage: `${maxAttempts - nextRows.length} ${wordle.left}`,
         });
       }
     } catch {
       notify({
-        title: "Service unavailable",
-        nextMessage: "The Wordle service is not responding right now.",
+        title: wordle.serviceUnavailable,
+        nextMessage: wordle.serviceMessage,
         variant: "error",
       });
     } finally {
@@ -384,6 +400,12 @@ export function WordleGame() {
       <WordleHeader
         attempts={rows.length}
         nextWordCountdown={nextWordCountdown}
+        labels={{
+          daily: wordle.daily,
+          play: wordle.play,
+          attempts: wordle.attempts,
+          next: wordle.next,
+        }}
       />
 
       <div className="mx-auto grid max-w-60 gap-1">
@@ -417,23 +439,23 @@ export function WordleGame() {
             dispatch({ type: "set-guess", guess: nextValue });
           }}
           disabled={isSubmitting || isComplete}
-          aria-label="Five-letter guess"
+          aria-label={wordle.input}
           className="h-11 min-w-0 flex-1 border border-secondary/25 bg-background px-3 font-display text-lg uppercase tracking-[0.18em] text-foreground outline-none focus:border-accent disabled:opacity-50"
           maxLength={wordLength}
-          placeholder="WORDS"
+          placeholder={language === "es" ? "PALAB" : "WORDS"}
         />
         <button
           type="submit"
           disabled={isSubmitting || isComplete}
           className="h-11 border border-accent bg-accent px-4 font-display text-sm uppercase tracking-[0.16em] text-foreground transition-colors hover:bg-transparent disabled:pointer-events-none disabled:opacity-50"
         >
-          Guess
+          {wordle.guess}
         </button>
       </form>
 
       <div
         className="mx-auto mt-4 grid max-w-105 gap-1.5"
-        aria-label="Guessed letters keyboard"
+        aria-label={wordle.keyboard}
       >
         {keyboardRows.map((keyboardRow, rowIndex) => (
           <div

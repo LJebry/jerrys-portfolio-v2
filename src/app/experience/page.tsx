@@ -1,4 +1,5 @@
 import { ExperienceSection } from "@/components/experience-section";
+import { LocalizedFooter } from "@/components/localized-footer";
 import { SiteHeader } from "@/components/site-header";
 import type { Metadata } from "next";
 
@@ -16,10 +17,7 @@ export default function ExperiencePage() {
 
         <ExperienceSection />
 
-        <footer className="flex flex-col gap-3 border-t border-secondary/35 pt-5 text-sm text-secondary sm:flex-row sm:items-center sm:justify-between">
-          <p>Experience by Jerry Robayo</p>
-          <p>Software engineer, CS student</p>
-        </footer>
+        <LocalizedFooter variant="experience" />
       </section>
     </main>
   );

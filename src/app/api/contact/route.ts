@@ -1,6 +1,6 @@
 import { randomUUID } from "node:crypto";
 import { NextResponse } from "next/server";
-import { resend } from "@/lib/resend";
+import { getResend } from "@/lib/resend";
 
 const recipient = process.env.CONTACT_TO_EMAIL || "jerryrobayo1130@gmail.com";
 
@@ -55,7 +55,7 @@ export async function POST(request: Request) {
   const safeEmail = escapeHtml(email);
   const safeMessage = escapeHtml(message).replaceAll("\n", "<br />");
 
-  const { data, error } = await resend.emails.send(
+  const { data, error } = await getResend().emails.send(
     {
       from,
       to: [recipient],

@@ -1,4 +1,5 @@
 import { ProjectsSection } from "@/components/projects-section";
+import { LocalizedFooter } from "@/components/localized-footer";
 import { SiteHeader } from "@/components/site-header";
 import type { Metadata } from "next";
 
@@ -16,10 +17,7 @@ export default function ProjectsPage() {
 
         <ProjectsSection />
 
-        <footer className="flex flex-col gap-3 border-t border-secondary/35 pt-5 text-sm text-secondary sm:flex-row sm:items-center sm:justify-between">
-          <p>Selected work by Jerry Robayo</p>
-          <p>Full-stack web projects</p>
-        </footer>
+        <LocalizedFooter variant="projects" />
       </section>
     </main>
   );

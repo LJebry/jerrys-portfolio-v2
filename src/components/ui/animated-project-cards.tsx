@@ -25,7 +25,20 @@ interface Project {
 
 interface ProjectCardsProps {
   projects: Project[];
+  labels?: {
+    active: string;
+    past: string;
+    expand: string;
+    collapse: string;
+  };
 }
+
+const defaultLabels = {
+  active: "Active",
+  past: "Past",
+  expand: "Expand experience",
+  collapse: "Collapse experience",
+};
 
 const cardVariants: Variants = {
   hidden: {
@@ -151,7 +164,13 @@ const chevronVariants: Variants = {
   },
 };
 
-function ProjectCard({ project }: { project: Project }) {
+function ProjectCard({
+  project,
+  labels = defaultLabels,
+}: {
+  project: Project;
+  labels?: ProjectCardsProps["labels"];
+}) {
   const [isExpanded, setIsExpanded] = useState(false);
 
   return (
@@ -191,7 +210,7 @@ function ProjectCard({ project }: { project: Project }) {
                     : "bg-secondary/20 text-secondary"
                 }`}
               >
-                {project.status === "Paid" ? "Active" : "Past"}
+                {project.status === "Paid" ? labels.active : labels.past}
               </m.span>
             </m.div>
 
@@ -281,7 +300,7 @@ function ProjectCard({ project }: { project: Project }) {
             setIsExpanded(!isExpanded);
           }}
           className="ml-3 flex size-9 shrink-0 items-center justify-center border border-secondary/25 bg-surface text-foreground shadow-sm"
-          aria-label={isExpanded ? "Collapse experience" : "Expand experience"}
+          aria-label={isExpanded ? labels.collapse : labels.expand}
         >
           <m.div
             animate={{ rotate: isExpanded ? 180 : 0 }}
@@ -299,7 +318,10 @@ function ProjectCard({ project }: { project: Project }) {
   );
 }
 
-export function ProjectCards({ projects }: ProjectCardsProps) {
+export function ProjectCards({
+  projects,
+  labels = defaultLabels,
+}: ProjectCardsProps) {
   return (
     <LazyMotion features={domAnimation}>
       <div className="w-full">
@@ -324,7 +346,7 @@ export function ProjectCards({ projects }: ProjectCardsProps) {
               mass: 0.8,
             }}
           >
-            <ProjectCard project={project} />
+            <ProjectCard project={project} labels={labels} />
           </m.div>
         ))}
       </m.div>
